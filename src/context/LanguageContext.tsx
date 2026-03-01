@@ -1,0 +1,245 @@
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+
+export type Language = 'he' | 'en' | 'am';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+  dir: 'rtl' | 'ltr';
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+const translations: Record<Language, Record<string, string>> = {
+  he: {
+    'nav.home': 'בית',
+    'nav.about': 'אודות',
+    'nav.services': 'שירותים',
+    'nav.faq': 'שאלות ותשובות',
+    'nav.contact': 'צור קשר',
+    'site.name': "משרד עורכי דין מסלה אייצ'לותם",
+    'site.tagline': 'משרד עורכי דין',
+    'hero.title': 'יוצאים מהחובות –',
+    'hero.titleAccent': 'מתחילים מחדש',
+    'hero.subtitle': 'אנחנו כאן כדי לעזור לכם להשתחרר מהנטל הכלכלי, לבטל עיקולים ולהגיע להסדרים הוגנים. הדרך שלכם לחיים שקטים מתחילה כאן.',
+    'hero.cta.consult': 'קבעו פגישת ייעוץ',
+    'hero.cta.call': 'התקשרו עכשיו',
+    'hero.whatsapp': 'שיחה ב-WhatsApp',
+    'about.stats.experience': 'שנות ניסיון',
+    'about.stats.clients': 'לקוחות מרוצים',
+    'about.stats.success': 'אחוזי הצלחה',
+    'about.values.trust.title': 'אמינות ושקיפות',
+    'about.values.trust.desc': 'אנו מאמינים בשקיפות מלאה מול הלקוח לאורך כל הדרך.',
+    'about.values.professionalism.title': 'מקצועיות ללא פשרות',
+    'about.values.professionalism.desc': 'הניסיון והידע המקצועי שלנו הם הכלים החזקים ביותר שלכם.',
+    'about.values.personal.title': 'ליווי אישי ואנושי',
+    'about.values.personal.desc': 'כל לקוח הוא עולם ומלואו, ואנו כאן כדי להקשיב ולתמוך.',
+    'about.mission.title': 'החזון והשליחות שלנו',
+    'about.mission.desc': 'להעניק תקווה חדשה וביטחון כלכלי לכל אדם המתמודד עם חובות.',
+    'about.mission.text': 'משרדנו חרט על דגלו להעניק ליווי משפטי מקצועי, אנושי וממוקד תוצאות. אנו מאמינים שכל לקוח ראוי להגנה משפטית איכותית ולתקווה חדשה, במיוחד ברגעים המאתגרים ביותר של החיים.',
+    'about.founder.name': 'עו"ד מסלה אייצ\'לותם',
+    'about.founder.title': 'מייסד המשרד',
+    'about.benefits.1': 'ליווי אישי לכל אורך התהליך',
+    'about.benefits.2': 'מקצועיות ללא פשרות',
+    'about.benefits.3': 'זמינות גבוהה ומענה מהיר',
+    'about.values.title': 'הערכים שמובילים אותנו',
+    'about.values.subtitle': 'אנו פועלים מתוך מחויבות עמוקה לערכי יסוד המבטיחים את הצלחת לקוחותינו.',
+    'services.title': 'תחומי ההתמחות שלנו',
+    'services.subtitle': 'פתרונות משפטיים מקיפים המותאמים אישית לצרכים שלכם.',
+    'home.trust.quote': 'אנחנו כאן כדי להבטיח לכם שקט נפשי וביטחון משפטי בכל צעד.',
+    'contact.title': 'צרו קשר לייעוץ ראשוני',
+    'contact.subtitle': 'אנחנו כאן כדי להקשיב, להבין ולתת לכם את המענה המשפטי המקצועי ביותר.',
+    'contact.form.title': 'שלחו לנו הודעה',
+    'contact.form.name': 'שם מלא',
+    'contact.form.phone': 'טלפון',
+    'contact.form.email': 'אימייל',
+    'contact.form.message': 'הודעה',
+    'contact.form.submit': 'שליחת הודעה',
+    'contact.form.success': 'ההודעה נשלחה בהצלחה!',
+    'contact.form.error': 'אירעה שגיאה בשליחת ההודעה.',
+    'contact.info.phone': 'טלפון',
+    'contact.info.email': 'אימייל',
+    'contact.info.address': 'כתובת',
+    'contact.info.hours': 'שעות פעילות',
+    'contact.mapPlaceholder': 'מפה תופיע כאן בקרוב',
+    'faq.desc': 'שאלות ותשובות נפוצות בנושאי חדלות פירעון, הוצאה לפועל והסדרי חובות.',
+    'faq.heroSubtitle': 'כל התשובות לשאלות המשפטיות שלכם',
+    'faq.stillQuestions': 'עדיין יש לכם שאלות?',
+    'faq.stillQuestionsDesc': 'אנחנו כאן כדי לעזור לכם להבין את כל האפשרויות המשפטיות שלכם.',
+    'service.whyChooseUs': 'למה לבחור בנו?',
+    'service.processTitle': 'תהליך העבודה',
+    'service.sidebarDesc': 'השאירו פרטים ונחזור אליכם בהקדם לתיאום פגישת ייעוץ ראשונית.',
+    'service.fullGuidance': 'ליווי משפטי מלא',
+    'footer.about': 'משרדנו מתמחה בליווי חייבים בהליכי חדלות פירעון, הוצאה לפועל והסדרי חובות. אנו מאמינים שלכל אחד מגיעה הזדמנות שנייה לחיים כלכליים שקטים.',
+    'footer.nav': 'ניווט מהיר',
+    'footer.services': 'השירותים שלנו',
+    'footer.contact': 'צור קשר',
+    'footer.rights': 'כל הזכויות שמורות.',
+    'footer.disclaimer': 'המידע באתר אינו מהווה ייעוץ משפטי או תחליף לו.',
+    'nav.language': 'שפה',
+  },
+  en: {
+    'nav.home': 'Home',
+    'nav.about': 'About',
+    'nav.services': 'Services',
+    'nav.faq': 'FAQ',
+    'nav.contact': 'Contact',
+    'site.name': "Mesala Aychelatem Law Office",
+    'site.tagline': 'Law Office',
+    'hero.title': 'Getting out of debt –',
+    'hero.titleAccent': 'Starting fresh',
+    'hero.subtitle': 'We are here to help you free yourself from the financial burden, cancel foreclosures and reach fair settlements. Your path to a quiet life starts here.',
+    'hero.cta.consult': 'Schedule a Consultation',
+    'hero.cta.call': 'Call Now',
+    'hero.whatsapp': 'Chat on WhatsApp',
+    'about.stats.experience': 'Years of Experience',
+    'about.stats.clients': 'Happy Clients',
+    'about.stats.success': 'Success Rate',
+    'about.values.trust.title': 'Trust & Transparency',
+    'about.values.trust.desc': 'We believe in full transparency with the client throughout the process.',
+    'about.values.professionalism.title': 'Uncompromising Professionalism',
+    'about.values.professionalism.desc': 'Our experience and professional knowledge are your strongest tools.',
+    'about.values.personal.title': 'Personal & Human Guidance',
+    'about.values.personal.desc': 'Every client is a whole world, and we are here to listen and support.',
+    'about.mission.title': 'Our Vision & Mission',
+    'about.mission.desc': 'To provide new hope and financial security to every person facing debt.',
+    'about.mission.text': 'Our office has engraved on its banner to provide professional, human and result-oriented legal guidance. We believe that every client deserves high-quality legal protection and new hope, especially in the most challenging moments of life.',
+    'about.founder.name': 'Atty. Mesala Aychelatem',
+    'about.founder.title': 'Office Founder',
+    'about.benefits.1': 'Personal guidance throughout the process',
+    'about.benefits.2': 'Uncompromising professionalism',
+    'about.benefits.3': 'High availability and fast response',
+    'about.values.title': 'The Values That Lead Us',
+    'about.values.subtitle': 'We act out of a deep commitment to fundamental values that ensure the success of our clients.',
+    'services.title': 'Our Areas of Expertise',
+    'services.subtitle': 'Comprehensive legal solutions tailored personally to your needs.',
+    'home.trust.quote': 'We are here to ensure you peace of mind and legal security at every step.',
+    'contact.title': 'Contact Us for Initial Consultation',
+    'contact.subtitle': 'We are here to listen, understand and give you the most professional legal response.',
+    'contact.form.title': 'Send Us a Message',
+    'contact.form.name': 'Full Name',
+    'contact.form.phone': 'Phone',
+    'contact.form.email': 'Email',
+    'contact.form.message': 'Message',
+    'contact.form.submit': 'Send Message',
+    'contact.form.success': 'Message sent successfully!',
+    'contact.form.error': 'An error occurred while sending the message.',
+    'contact.info.phone': 'Phone',
+    'contact.info.email': 'Email',
+    'contact.info.address': 'Address',
+    'contact.info.hours': 'Office Hours',
+    'contact.mapPlaceholder': 'Map will appear here soon',
+    'faq.desc': 'Frequently asked questions about insolvency, execution and debt settlements.',
+    'faq.heroSubtitle': 'All the answers to your legal questions',
+    'faq.stillQuestions': 'Still have questions?',
+    'faq.stillQuestionsDesc': 'We are here to help you understand all your legal options.',
+    'service.whyChooseUs': 'Why choose us?',
+    'service.processTitle': 'Our Process',
+    'service.sidebarDesc': 'Leave details and we will get back to you soon to coordinate an initial consultation meeting.',
+    'service.fullGuidance': 'Full legal guidance',
+    'footer.about': 'Our office specializes in accompanying debtors in insolvency proceedings, execution and debt settlements. We believe that everyone deserves a second chance for a quiet economic life.',
+    'footer.nav': 'Quick Navigation',
+    'footer.services': 'Our Services',
+    'footer.contact': 'Contact Us',
+    'footer.rights': 'All rights reserved.',
+    'footer.disclaimer': 'The information on the site does not constitute legal advice or a substitute for it.',
+    'nav.language': 'Language',
+  },
+  am: {
+    'nav.home': 'ቤት',
+    'nav.about': 'ስለ እኛ',
+    'nav.services': 'አገልግሎቶች',
+    'nav.faq': 'ጥያቄና መልስ',
+    'nav.contact': 'ያግኙን',
+    'site.name': "መሰለ አይቸላተም የሕግ ቢሮ",
+    'site.tagline': 'የሕግ ቢሮ',
+    'hero.title': 'ከዕዳ መውጣት –',
+    'hero.titleAccent': 'አዲስ ጅምር',
+    'hero.subtitle': 'ከገንዘብ ጫና ነፃ እንድትሆኑ፣ እገዳዎችን እንድታነሱና ፍትሃዊ ስምምነቶች ላይ እንድትደርሱ ልንረዳችሁ እዚህ ነን። ወደ ሰላማዊ ሕይወት የሚወስደው መንገድ እዚህ ይጀምራል።',
+    'hero.cta.consult': 'የምክር ቀጠሮ ይያዙ',
+    'hero.cta.call': 'አሁን ይደውሉ',
+    'hero.whatsapp': 'በዋትስአፕ ያነጋግሩ',
+    'about.stats.experience': 'የሥራ ልምድ ዓመታት',
+    'about.stats.clients': 'ደስተኛ ደንበኞች',
+    'about.stats.success': 'የስኬት መጠን',
+    'about.values.trust.title': 'እምነት እና ግልጽነት',
+    'about.values.trust.desc': 'በሂደቱ ሁሉ ከደንበኛው ጋር ሙሉ ግልጽነት እንዲኖር እናምናለን።',
+    'about.values.professionalism.title': 'የማይናወጥ ሙያዊ ብቃት',
+    'about.values.professionalism.desc': 'የእኛ ልምድ እና ሙያዊ እውቀት የእርስዎ ጠንካራ መሣሪያዎች ናቸው።',
+    'about.values.personal.title': 'የግል እና ሰብአዊ መመሪያ',
+    'about.values.personal.desc': 'እያንዳንዱ ደንበኛ ሙሉ ዓለም ነው፣ እኛም ለመስማት እና ለመደገፍ እዚህ ነን።',
+    'about.mission.title': 'የእኛ ራዕይ እና ተልዕኮ',
+    'about.mission.desc': 'ዕዳ ለገጠመው ለእያንዳንዱ ሰው አዲስ ተስፋ እና የገንዘብ ዋስትና መስጠት።',
+    'about.mission.text': 'ቢሯችን ሙያዊ፣ ሰብአዊ እና ውጤት ተኮር የሕግ መመሪያ ለመስጠት ቃል ገብቷል። እያንዳንዱ ደንበኛ ከፍተኛ ጥራት ያለው የሕግ ጥበቃ እና አዲስ ተስፋ ይገባዋል ብለን እናምናለን፣ በተለይም በሕይወት ውስጥ በጣም ፈታኝ በሆኑ ጊዜያት።',
+    'about.founder.name': 'ጠበቃ መሰለ አይቸላተም',
+    'about.founder.title': 'የቢሮው መስራች',
+    'about.benefits.1': 'በሂደቱ ሁሉ የግል መመሪያ',
+    'about.benefits.2': 'የማይናወጥ ሙያዊ ብቃት',
+    'about.benefits.3': 'ከፍተኛ ተገኝነት እና ፈጣን ምላሽ',
+    'about.values.title': 'እኛን የሚመሩን እሴቶች',
+    'about.values.subtitle': 'የደንበኞቻችንን ስኬት የሚያረጋግጡ መሰረታዊ እሴቶችን ለመጠበቅ በከፍተኛ ቁርጠኝነት እንሰራለን።',
+    'services.title': 'የእኛ የልዩነት መስኮች',
+    'services.subtitle': 'ለፍላጎቶችዎ በግል የተዘጋጁ አጠቃላይ የሕግ መፍትሄዎች።',
+    'home.trust.quote': 'በእያንዳንዱ እርምጃ የአእምሮ ሰላም እና የሕግ ዋስትና እንዲኖርዎት እዚህ ነን።',
+    'contact.title': 'ለመጀመሪያ ምክር ያግኙን',
+    'contact.subtitle': 'ለመስማት፣ ለመረዳት እና በጣም ፕሮፌሽናል የሆነ የሕግ ምላሽ ለመስጠት እዚህ ነን።',
+    'contact.form.title': 'መልዕክት ይላኩልን',
+    'contact.form.name': 'ሙሉ ስም',
+    'contact.form.phone': 'ስልክ',
+    'contact.form.email': 'ኢሜል',
+    'contact.form.message': 'መልዕክት',
+    'contact.form.submit': 'መልዕክት ላክ',
+    'contact.form.success': 'መልዕክቱ በተሳካ ሁኔታ ተልኳል!',
+    'contact.form.error': 'መልዕክቱን ሲልኩ ስህተት ተከስቷል።',
+    'contact.info.phone': 'ስልክ',
+    'contact.info.email': 'ኢሜል',
+    'contact.info.address': 'አድራሻ',
+    'contact.info.hours': 'የሥራ ሰዓት',
+    'contact.mapPlaceholder': 'ካርታ በቅርቡ እዚህ ይታያል',
+    'faq.desc': 'ስለ ኪሳራ፣ አፈፃፀም እና የዕዳ ስምምነቶች በተደጋጋሚ የሚጠየቁ ጥያቄዎች።',
+    'faq.heroSubtitle': 'ለሕጋዊ ጥያቄዎችዎ ሁሉም መልሶች',
+    'faq.stillQuestions': 'አሁንም ጥያቄዎች አሉዎት?',
+    'faq.stillQuestionsDesc': 'ሁሉንም የሕግ አማራጮችዎን እንዲረዱ ልንረዳዎ እዚህ ነን።',
+    'service.whyChooseUs': 'ለምን እኛን ይመርጣሉ?',
+    'service.processTitle': 'የሥራ ሂደታችን',
+    'service.sidebarDesc': 'ዝርዝሮችን ይተዉ እና የመጀመሪያ የምክር ቀጠሮ ለማመቻቸት በተቻለ ፍጥነት እንመለሳለን።',
+    'service.fullGuidance': 'ሙሉ የሕግ መመሪያ',
+    'footer.about': 'ቢሯችን በኪሳራ ሂደት፣ በአፈፃፀም እና በዕዳ ስምምነቶች ላይ ባለሙያ ነው። እያንዳንዱ ሰው ለሰላማዊ ኢኮኖሚያዊ ሕይወት ሁለተኛ ዕድል ይገባዋል ብለን እናምናለን።',
+    'footer.nav': 'ፈጣን አሰሳ',
+    'footer.services': 'አገልግሎቶቻችን',
+    'footer.contact': 'ያግኙን',
+    'footer.rights': 'መብቱ በሕግ የተጠበቀ ነው።',
+    'footer.disclaimer': 'በዚህ ድረ-ገጽ ላይ ያለው መረጃ የሕግ ምክር ወይም ምትክ አይደለም።',
+    'nav.language': 'ቋንቋ',
+  }
+};
+
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+  const [language, setLanguage] = useState<Language>('he');
+
+  const t = (key: string) => {
+    return translations[language][key] || key;
+  };
+
+  const dir = language === 'he' ? 'rtl' : 'ltr';
+
+  useEffect(() => {
+    document.documentElement.dir = dir;
+    document.documentElement.lang = language;
+  }, [language, dir]);
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t, dir }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};

@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Assistant", ui-sans-serif, system-ui, sans-serif;
+  --color-legal-blue: #0B2545;
+  --color-legal-gold: #C9A227;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #0B2545;
+    --card: #ffffff;
+    --card-foreground: #0B2545;
+    --border: #e5e7eb;
+    --muted: #f3f4f6;
+    --muted-foreground: #6b7280;
+    --accent: #C9A227;
+    --accent-foreground: #ffffff;
+  }
+
+  .dark {
+    --background: #050b14;
+    --foreground: #f8fafc;
+    --card: #0b1524;
+    --card-foreground: #f8fafc;
+    --border: #1e293b;
+    --muted: #0f172a;
+    --muted-foreground: #94a3b8;
+    --accent: #C9A227;
+    --accent-foreground: #ffffff;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased transition-colors duration-300;
+  }
+}
+
+.legal-gradient {
+  background: linear-gradient(135deg, #0B2545 0%, #133a6d 100%);
+}
+
+.dark .legal-gradient {
+  background: linear-gradient(135deg, #050b14 0%, #0b1524 100%);
+}
+
+.gold-text {
+  @apply text-legal-gold;
+}
+
+.gold-bg {
+  @apply bg-legal-gold;
+}
+
+.glass-effect {
+  @apply backdrop-blur-md bg-white/70 dark:bg-black/70 border border-white/20 dark:border-white/10;
+}
